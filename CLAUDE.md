@@ -41,4 +41,4 @@ Small VPS infrastructure repo: bash scripts + nginx site configs for hosting per
 | mineor.bj | same upstreams as mineor.k4yod3.com, via `nginx/snippets/mineor-app.conf` (production domain; HSTS without includeSubDomains on the apex) |
 | api.pro.mineor.bj | `127.0.0.1:3010` — Mineor Pro Laravel API (mineor-backend; Apache + PHP); rate limits on `/api/auth/*`, `/docs/` hidden |
 | admin.pro.mineor.bj | `127.0.0.1:3011` — Mineor Pro admin, Angular SPA (mineor-frontend); CSP set by the container, host adds HSTS only |
-| pro.mineor.bj | redirects only: `/points-de-vente` → 301 `api.pro.mineor.bj/points-de-vente`, rest → 302 same path on the API (needs DNS A record first) |
+| pro.mineor.bj | redirects only: `/points-de-vente` → 301 `api.pro.mineor.bj/points-de-vente`, rest → 302 same path on the API |

@@ -203,8 +203,8 @@ healthchecks; logs in `/var/log/mineor/`. **Back up `infra/.env.production` off 
 this VPS: it enables ufw with deny-incoming, which would cut LiveKit (host network, 3478/udp,
 7881/tcp, media UDP) for medurgiax.
 
-`pro.mineor.bj` is a redirect-only host for the public map of points of sale. It needs DNS
-`pro.mineor.bj A 217.160.9.92` first, then `sudo /root/k4yod3/scripts/enable-site.sh pro --domain mineor.bj`.
+`pro.mineor.bj` is a redirect-only host for the public map of points of sale (DNS A record and
+certificate since 2026-11-30, enabled with `enable-site.sh pro --domain mineor.bj`).
 
 The API site rate-limits `/api/auth/(login|request-code|verify-code|forgot-password|reset-password)`
 to 30 req/min/IP and everything else to 20 req/s/IP, and hides `/docs/` (open it through
