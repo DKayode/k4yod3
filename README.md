@@ -51,6 +51,7 @@ Tested on Debian/Ubuntu. Re-running is safe.
 | `mineor.bj` | same as `mineor.k4yod3.com` (shared routing in `nginx/snippets/mineor-app.conf`) — production domain of Mineor Gaz | [DKayode/mineor-gaz](https://github.com/DKayode/mineor-gaz) | `infra/compose.prod.yaml` |
 | `api.pro.mineor.bj` | `127.0.0.1:3010` (Mineor Pro Laravel API, `app` container: Apache + PHP) | mineor-backend | `infra/compose.prod.yaml` |
 | `admin.pro.mineor.bj` | `127.0.0.1:3011` (Mineor Pro admin, Angular SPA in nginx-unprivileged) | mineor-frontend | `infra/compose.prod.yaml` |
+| `pro.mineor.bj` | none: redirects only (`/points-de-vente` → 301 to `api.pro.mineor.bj/points-de-vente`, anything else → 302 to the same path on the API) | — | — |
 
 ### nook deploy (host-nginx mode)
 
@@ -201,6 +202,9 @@ healthchecks; logs in `/var/log/mineor/`. **Back up `infra/.env.production` off 
 `APP_KEY` and the DB password were generated there. Don't run the apps' `setup-server.sh` on
 this VPS: it enables ufw with deny-incoming, which would cut LiveKit (host network, 3478/udp,
 7881/tcp, media UDP) for medurgiax.
+
+`pro.mineor.bj` is a redirect-only host for the public map of points of sale. It needs DNS
+`pro.mineor.bj A 217.160.9.92` first, then `sudo /root/k4yod3/scripts/enable-site.sh pro --domain mineor.bj`.
 
 The API site rate-limits `/api/auth/(login|request-code|verify-code|forgot-password|reset-password)`
 to 30 req/min/IP and everything else to 20 req/s/IP, and hides `/docs/` (open it through
